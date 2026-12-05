@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Las Amarillas — Claromecó</title>
+<meta name="description" content="Casas de playa para 4 y 6 personas en Claromecó, a pasos del mar.">
+<meta name="theme-color" content="#F4F3EF">
+
+<!-- TIPOGRAFÍAS: Fraunces (frases y títulos) + DM Sans (textos). Para cambiarlas, editá este link y las variables --serif / --sans -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+
+<style>
+/* ===== COLORES Y TIPOGRAFÍAS (editá acá) ===== */
+:root{
+  --piedra:#F4F3EF; --piedra2:#EAE8E1;
+  --texto:#2B2B29; --medio:#6E6D68;
+  --sol:#E5B93B; --sol-claro:#F3D98B;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --lado:1.6rem;               /* margen lateral en el celular */
+  --aire:3.5rem;               /* espacio vertical entre bloques grandes (subilo si lo querés más aireado) */
+  --aire-s:2rem;               /* espacio vertical entre texto y fotos */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+/* En computadora, el contenido queda como un celular centrado */
+body{background:var(--piedra2);font-family:var(--sans);color:var(--texto);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+.col{max-width:480px;margin:0 auto;background:var(--piedra);overflow:hidden;position:relative}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sol);outline-offset:3px}
+
+/* ===== TEXTOS ===== */
+.frase{font-family:var(--serif);font-weight:300;font-size:1.85rem;line-height:1.25;letter-spacing:-.01em;padding:0 var(--lado)}
+.frase em{font-style:italic}
+.subraya{background:linear-gradient(var(--sol-claro),var(--sol-claro)) 0 92%/100% .38em no-repeat}  /* subrayado suave tipo marcador */
+.chico{font-size:.78rem;color:var(--medio);letter-spacing:.04em}
+p{color:#4a4a46;max-width:26rem}
+.espacio{padding:var(--aire) 0 0}
+.espacio-m{padding:var(--aire-s) 0 0}
+
+/* ===== FOTOS: formatos y posiciones distintas ===== */
+.foto{background:var(--piedra2);overflow:hidden;cursor:zoom-in;position:relative}
+.foto img,.foto video{transition:transform 1.2s ease}
+.foto:active img{transform:scale(1.03)}
+.borde{width:100%;aspect-ratio:4/5}                                    /* de borde a borde */
+.der-g{width:84%;margin-left:auto;aspect-ratio:4/5;border-radius:18px 0 0 18px}
+.leyenda{padding:.7rem var(--lado) 0}
+.leyenda.dcha{text-align:right}
+
+/* ===== CARRUSEL DESLIZABLE (una por casa) ===== */
+.carrusel{display:flex;gap:.8rem;overflow-x:auto;padding:0 var(--lado);scroll-snap-type:x mandatory;scroll-padding-inline:var(--lado);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+.carrusel::-webkit-scrollbar{display:none}
+.carrusel .foto{flex:0 0 80%;aspect-ratio:4/5;scroll-snap-align:start;border-radius:18px}   /* 80% = se asoma la foto siguiente */
+.indicador{display:flex;justify-content:space-between;align-items:center;padding:.9rem var(--lado) 0}
+.hint{transition:opacity .6s}
+.hint::after{content:" →";display:inline-block;animation:empuja 1.8s ease-in-out infinite}
+.hint.oculto{opacity:0}
+@keyframes empuja{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.puntos{display:flex;gap:.45rem}
+.puntos button{position:relative;width:7px;height:7px;border:0;padding:0;border-radius:99px;background:rgba(43,43,41,.22);cursor:pointer;transition:width .4s,background .4s}
+.puntos button::after{content:"";position:absolute;inset:-12px -4px}
+.puntos button.activo{width:20px;background:var(--sol)}
+
+/* ===== CINTA CONTINUA DE CLAROMECÓ (marquee) ===== */
+.cinta{overflow:hidden;margin-top:var(--aire-s)}
+.cinta-track{display:flex;align-items:center;width:max-content;animation:cinta 30s linear infinite}   /* 30s = una vuelta. Más número = más lenta */
+.cinta:hover .cinta-track,.cinta:active .cinta-track{animation-play-state:paused}                       /* se pausa al pasar el cursor o tocar */
+.cinta-grupo{display:flex;align-items:center;gap:.8rem;padding-right:.8rem}                             /* el padding iguala el espacio para que el corte sea invisible */
+.cinta .foto{position:relative;flex:0 0 auto;height:19rem;border-radius:18px}
+.cinta .foto:nth-child(even){height:15rem}                                                              /* alturas alternadas: ritmo más natural */
+.cinta .foto img{position:absolute;inset:0}
+.cinta .f34{aspect-ratio:3/4}.cinta .f45{aspect-ratio:4/5}.cinta .f11{aspect-ratio:1/1}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+
+/* ===== APARICIÓN LENTA AL HACER SCROLL ===== */
+.rev{opacity:0;transform:translateY(16px);transition:opacity 1.6s ease,transform 1.6s ease}
+.rev.on{opacity:1;transform:none}
+
+/* ===== PORTADA ===== */
+.hero{position:relative;height:90vh;height:90svh;min-height:480px;background:var(--piedra2);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--lado) 3.2rem}
+.hero video{position:absolute;inset:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(30,28,20,.5),rgba(30,28,20,0) 55%)} /* velo suave para leer el texto */
+.hero>*:not(video){position:relative;z-index:2}
+.hero small{font-size:.8rem;letter-spacing:.08em;opacity:.95;margin-bottom:.6rem;display:flex;align-items:center;gap:.6rem}
+.hero small::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sol-claro);box-shadow:0 0 14px 4px rgba(243,217,139,.7)}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:3.4rem;line-height:1;letter-spacing:-.02em}
+.hero h1 i{font-style:italic;display:block;font-size:1.5rem;margin-top:.5rem;opacity:.95}
+
+/* ===== INTRODUCCIÓN con destello de sol detrás ===== */
+.sol{position:relative}
+.sol::before{content:"";position:absolute;top:-4rem;right:-6rem;width:18rem;height:18rem;border-radius:50%;background:radial-gradient(circle,rgba(243,217,139,.55),rgba(243,217,139,0) 68%);pointer-events:none}
+.sol>*{position:relative}
+
+/* ===== BLOQUES DE CASA ===== */
+.casa h2{font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1.1;padding:0 var(--lado);margin-bottom:.9rem}
+.casa p{padding:0 var(--lado)}
+.casa .datos{padding:0 var(--lado);margin-top:1.1rem;font-size:.9rem;color:var(--medio)}
+.casa .datos span+span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--sol);margin:0 .7rem .15rem}
+
+/* ===== PAUTAS DE ESTADÍA (texto abierto, sin cajas) ===== */
+.pautas{background:var(--piedra2);padding:var(--aire) 0;margin-top:var(--aire)}
+.pautas h2{font-family:var(--serif);font-weight:400;font-size:2.1rem;line-height:1.15;padding:0 var(--lado)}
+.pautas .intro{padding:.9rem var(--lado) 2.2rem}
+.pauta{padding:1.4rem var(--lado);border-top:1px solid rgba(43,43,41,.12);display:flex;gap:1rem}
+.pauta:last-child{border-bottom:1px solid rgba(43,43,41,.12)}
+.pauta::before{content:"";flex:0 0 12px;height:12px;margin-top:.55rem;border-radius:50%;background:var(--sol);box-shadow:0 0 0 5px rgba(243,217,139,.55)}
+.pauta h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.25;margin-bottom:.2rem}
+.pauta p{font-size:.95rem}
+
+/* ===== MAPA ===== */
+.mapa{margin:0 var(--lado);aspect-ratio:1/1;border-radius:26px;overflow:hidden;background:var(--piedra2)}
+.mapa iframe{width:100%;height:100%;border:0}
+
+/* ===== CIERRE Y PIE ===== */
+.cierre{text-align:center;padding:4.5rem var(--lado) 3rem}
+.cierre .frase{padding:0}
+.cierre p{margin:1rem auto 2rem}
+.boton{display:inline-block;background:var(--sol);color:var(--texto);text-decoration:none;font-weight:500;font-size:1rem;padding:1.05rem 2.2rem;border-radius:999px;transition:background .4s,transform .4s}
+.boton:hover,.boton:active{background:var(--sol-claro);transform:translateY(-2px)}
+footer{text-align:center;padding:0 var(--lado) 5rem;font-size:.9rem;color:var(--medio)}
+footer .nombre{font-family:var(--serif);font-size:1.4rem;color:var(--texto);margin-bottom:.4rem}
+footer a{text-decoration:none;border-bottom:1px solid var(--sol)}
+
+/* ===== BOTÓN FLOTANTE DE WHATSAPP (discreto) ===== */
+.wsp{position:fixed;bottom:1.1rem;right:max(1.1rem,calc(50vw - 240px + 1.1rem));z-index:50;background:var(--texto);color:#fff;text-decoration:none;font-size:.85rem;font-weight:400;padding:.75rem 1.2rem;border-radius:999px;display:flex;align-items:center;gap:.55rem;opacity:.94;transition:background .4s,color .4s}
+.wsp::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sol-claro);box-shadow:0 0 8px 2px rgba(243,217,139,.8)}
+.wsp:hover{background:var(--sol);color:var(--texto)}
+
+/* ===== VISOR DE FOTOS AMPLIADAS ===== */
+.visor{position:fixed;inset:0;z-index:100;background:rgba(43,43,41,.96);display:none;align-items:center;justify-content:center;padding:3.5rem 1rem}
+.visor.abierto{display:flex}
+.visor img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
+.visor button{position:absolute;background:none;border:0;color:#fff;font:inherit;font-size:.9rem;cursor:pointer;padding:1rem}
+.v-cerrar{top:.4rem;right:.6rem}.v-ant{left:.4rem;bottom:.4rem;font-size:1.6rem!important}.v-sig{right:.6rem;bottom:.4rem;font-size:1.6rem!important}
+
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.foto img,.foto video{transition:none}.hint::after{animation:none}.cinta{overflow-x:auto}.cinta-track{animation:none}.cinta-grupo[aria-hidden]{display:none}}
+</style>
+</head>
+<body>
+<!-- ================= GUÍA RÁPIDA PARA EDITAR =================
+     1) Buscá los comentarios que dicen "EDITAR TEXTO >>": el texto a cambiar está justo debajo.
+     2) Cambiá SOLO lo que está entre > y <  (ej: <p>ESTE TEXTO</p>). No borres los símbolos < > ni las comillas.
+     3) Para el subrayado amarillo se usa <span class="subraya">palabras</span>. Si no lo querés, borrá el span y dejá las palabras.
+     4) Para espacios más grandes o chicos entre bloques, cambiá --aire y --aire-s al inicio del <style>.
+     ============================================================= -->
+<div class="col">
+
+<!-- ============ PORTADA ============ -->
+<!-- VIDEO DE PORTADA: video/portada.mp4 (sin audio, menos de 8 MB). Imagen de respaldo: img/portada.jpg -->
+<header class="hero">
+  <video autoplay loop muted playsinline poster="img/portada.jpg"><source src="video/portada.mp4" type="video/mp4"></video>
+  <!-- EDITAR TEXTO >> línea chica sobre el nombre y nombre del lugar -->
+  <small>Costa atlántica</small>
+  <h1>Las Amarillas<i>Claromecó</i></h1>
+</header>
+
+<!-- ============ INTRODUCCIÓN ============ -->
+<!-- EDITAR TEXTO >> frase de bienvenida (<span class="subraya"> hace el subrayado amarillo suave) -->
+<section class="espacio sol">
+  <p class="frase rev">Una tarde larga, el mar cerca y <span class="subraya">nada que apurar</span>.</p>
+  <!-- EDITAR TEXTO >> párrafo de introducción -->
+  <p class="rev" style="padding:1.4rem var(--lado) 0">Claromecó tiene el ritmo lento de la costa: playas anchas, dunas y calles tranquilas. En Las Amarillas encontrás casas simples y luminosas para descansar en familia.</p>
+</section>
+
+<!-- ============ FOTOS Y CASAS ============ -->
+<!-- CÓMO AGREGAR UNA FOTO A UN CARRUSEL: copiá una línea <div class="foto" data-lb>...</div> completa y cambiá el nombre del archivo en src="...".
+     Los puntitos se generan solos según la cantidad de fotos. -->
+
+<!-- Entorno -->
+<div class="espacio rev">
+  <div class="foto borde" data-lb><img src="img/entorno.jpg" alt="El entorno de Las Amarillas en Claromecó" loading="lazy"></div>
+  <!-- EDITAR TEXTO >> leyenda bajo la foto -->
+  <p class="chico leyenda">Nuestras unidades</p>
+</div>
+
+<!-- ===== CASA PARA 4 PERSONAS ===== -->
+<section class="casa espacio">
+  <div class="rev">
+    <!-- EDITAR TEXTO >> título de la casa (el número está dentro del subrayado amarillo) -->
+    <h2>Casa para <span class="subraya">4 personas</span></h2>
+    <!-- EDITAR TEXTO >> descripción de la casa -->
+    <p>El tamaño justo para instalarse con ambientes frescos y buena luz natural. Ideales para parejas o familias chicas que buscan un refugio tranquilo después de la playa.</p>
+    <!-- EDITAR TEXTO >> datos rápidos (cada <span> es una etiqueta; para sumar una, copiá un <span>...</span> completo) -->
+    <div class="datos"><span>4 huéspedes</span><span>Parrilla interna</span><span>Cocina equipada</span></div>
+  </div>
+  <!-- CARRUSEL CASA 4: fotos img/casa4-1.jpg, casa4-2.jpg y video video/casa4-3.mp4 -->
+  <div class="espacio-m rev">
+    <div class="carrusel" data-carrusel>
+      <div class="foto" data-lb><img src="img/casa4-1.jpg" alt="Casa para 4 personas, foto 1" loading="lazy"></div>
+      <div class="foto" data-lb><img src="img/casa4-2.jpg" alt="Casa para 4 personas, foto 2" loading="lazy"></div>
+      <div class="foto" style="cursor:default"><video src="video/casa4-3.mp4" autoplay loop muted playsinline></video></div>
+    </div>
+    <!-- EDITAR TEXTO >> aviso de deslizar (se oculta solo al deslizar) -->
+    <div class="indicador"><span class="chico hint">Deslizá para ver más</span><span class="puntos"></span></div>
+  </div>
+</section>
+
+<!-- EDITAR TEXTO >> frase entre bloques -->
+<p class="frase rev espacio">Sol por la mañana, <em>parrilla</em> a la noche.</p>
+
+<!-- ============ VIDEO DE RECORRIDO ============ -->
+<!-- VIDEO: video/recorrido.mp4 (ideal vertical o cuadrado, sin audio). No se amplía al tocarlo -->
+<div class="espacio rev">
+  <div class="foto der-g" style="cursor:default;aspect-ratio:4/5">
+    <video autoplay loop muted playsinline poster="img/casa6-1.jpg"><source src="video/recorrido.mp4" type="video/mp4"></video>
+  </div>
+  <!-- EDITAR TEXTO >> leyenda bajo el video -->
+  <p class="chico leyenda dcha">Un vistazo por dentro</p>
+</div>
+
+<!-- ===== CASA PARA 6 PERSONAS ===== -->
+<section class="casa espacio">
+  <div class="rev">
+    <!-- EDITAR TEXTO >> título de la casa -->
+    <h2>Casa para <span class="subraya">6 personas</span></h2>
+    <!-- EDITAR TEXTO >> descripción de la casa -->
+    <p>Más espacio para juntarse. Pensadas para familias grandes que buscan compartir sobremesas largas, charlar y descansar con comodidad.</p>
+    <!-- EDITAR TEXTO >> datos rápidos -->
+    <div class="datos"><span>6 huéspedes</span><span>Parrilla interna</span><span>Cocina equipada</span></div>
+  </div>
+  <!-- CARRUSEL CASA 6: fotos img/casa6-1.jpg, casa6-2.jpg y video video/casa6-3.mp4 -->
+  <div class="espacio-m rev">
+    <div class="carrusel" data-carrusel>
+      <div class="foto" data-lb><img src="img/casa6-1.jpg" alt="Casa para 6 personas, foto 1" loading="lazy"></div>
+      <div class="foto" data-lb><img src="img/casa6-2.jpg" alt="Casa para 6 personas, foto 2" loading="lazy"></div>
+      <div class="foto" style="cursor:default"><video src="video/casa6-3.mp4" autoplay loop muted playsinline></video></div>
+    </div>
+    <div class="indicador"><span class="chico hint">Deslizá para ver más</span><span class="puntos"></span></div>
+  </div>
+</section>
+
+<!-- ============ CINTA DE CLAROMECÓ (fotos que avanzan solas) ============ -->
+<section class="espacio">
+  <!-- EDITAR TEXTO >> frase del bloque (el subrayado amarillo es el <span class="subraya">) -->
+  <p class="frase rev">Cada día tiene su <span class="subraya">propio recorrido</span>.</p>
+  <!-- EDITAR TEXTO >> frase corta debajo -->
+  <p class="rev" style="padding:1rem var(--lado) 0">Mañanas de mar, tardes de sombra en el vivero y atardeceres junto al arroyo. Todo a minutos de las casas.</p>
+
+  <!-- CÓMO CAMBIAR O AGREGAR FOTOS (IMPORTANTE): la cinta tiene DOS grupos iguales para que el loop no se corte.
+       Si agregás una foto, copiala en AMBOS grupos (en el segundo va con data-copia en vez de data-lb).
+       Formatos de foto: f34 (vertical 3:4), f45 (vertical 4:5), f11 (cuadrada). -->
+  <div class="cinta rev" aria-label="Fotos de Claromecó">
+    <div class="cinta-track">
+      <!-- GRUPO 1 (fotos que se amplían al tocar) -->
+      <div class="cinta-grupo">
+        <div class="foto f34" data-lb><img src="img/claromeco-1.jpg" alt="Claromecó, foto 1" loading="lazy"></div>
+        <div class="foto f45" data-lb><img src="img/claromeco-2.jpg" alt="Claromecó, foto 2" loading="lazy"></div>
+        <div class="foto f11" data-lb><img src="img/claromeco-3.jpg" alt="Claromecó, foto 3" loading="lazy"></div>
+        <div class="foto f34" data-lb><img src="img/claromeco-4.jpg" alt="Claromecó, foto 4" loading="lazy"></div>
+        <div class="foto f45" data-lb><img src="img/claromeco-5.jpg" alt="Claromecó, foto 5" loading="lazy"></div>
+      </div>
+      <!-- GRUPO 2: copia exacta del grupo 1 (no la borres: hace que el loop sea infinito) -->
+      <div class="cinta-grupo" aria-hidden="true">
+        <div class="foto f34" data-copia><img src="img/claromeco-1.jpg" alt="" loading="lazy"></div>
+        <div class="foto f45" data-copia><img src="img/claromeco-2.jpg" alt="" loading="lazy"></div>
+        <div class="foto f11" data-copia><img src="img/claromeco-3.jpg" alt="" loading="lazy"></div>
+        <div class="foto f34" data-copia><img src="img/claromeco-4.jpg" alt="" loading="lazy"></div>
+        <div class="foto f45" data-copia><img src="img/claromeco-5.jpg" alt="" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAUTAS DE ESTADÍA ============ -->
+<!-- Para agregar una pauta, copiá un bloque <div class="pauta">...</div> completo -->
+<section class="pautas">
+  <!-- EDITAR TEXTO >> título e introducción de las pautas -->
+  <h2 class="rev">Para que todos descansen tranquilos</h2>
+  <p class="intro rev">Te pedimos que leas estas pautas antes de consultar.</p>
+  <!-- EDITAR TEXTO >> cada pauta: <h3> es el título y <p> la aclaración -->
+  <div class="pauta rev"><div><h3>No aceptamos mascotas</h3><p>Por la comodidad y el cuidado de todos los huéspedes.</p></div></div>
+  <div class="pauta rev"><div><h3>No aceptamos grupos de jóvenes</h3><p>Nuestras casas están pensadas para familias y descanso.</p></div></div>
+  <div class="pauta rev"><div><h3>No brindamos servicio de ropa blanca</h3><p>Hay que traer sábanas y toallas.</p></div></div>
+</section>
+
+<!-- ============ UBICACIÓN ============ -->
+<section class="espacio" style="padding-top:var(--aire)">
+  <!-- EDITAR TEXTO >> frase de ubicación -->
+  <p class="frase rev">Tú rincón en <span class="subraya">la costa</span>.</p>
+  <!-- EDITAR TEXTO >> dirección y distancia a la playa (reemplazá [X cuadras] por el dato real) -->
+  <p class="rev" style="padding:1rem var(--lado) 1.4rem">C. 34 936, Claromecó. A tan solo cinco cuadras de la playa.</p>
+  <div class="mapa rev">
+    <!-- MAPA DE GOOGLE MAPS: apunta a "C. 34 936, B7505 Claromecó, Provincia de Buenos Aires".
+         Para cambiar la dirección, editá lo que está después de "?q=" en el src (los espacios se escriben %20 y la coma %2C). -->
+    <iframe src="https://www.google.com/maps?q=C.%2034%20936%2C%20B7505%20Claromec%C3%B3%2C%20Provincia%20de%20Buenos%20Aires&output=embed" title="Mapa: C. 34 936, Claromecó" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+</section>
+
+<!-- ============ CIERRE ============ -->
+<section class="cierre rev">
+  <!-- EDITAR TEXTO >> frase y texto de cierre; el botón envía el mensaje de WhatsApp -->
+  <p class="frase">¿Te guardamos <span class="subraya">unos días</span> de verano?</p>
+  <p>Escribinos por WhatsApp y consultá las fechas disponibles.</p>
+  <!-- ENLACE DE WHATSAPP: formato 549 + código de área + número, sin 0 ni 15 -->
+  <a class="boton" href="https://wa.me/5492983410861?text=Hola!%20Quisiera%20consultar%20disponibilidad%20en%20Las%20Amarillas" target="_blank" rel="noopener">Consultar disponibilidad</a>
+</section>
+
+<!-- ============ PIE ============ -->
+<footer>
+  <div class="nombre">Las Amarillas</div>
+  <p style="margin:0 auto .6rem">Claromecó, Buenos Aires</p>
+  <!-- EDITAR TEXTO >> teléfono e Instagram del pie (si cambiás el número, cambialo también en los links wa.me de arriba) -->
+  <p style="margin:0 auto">
+    WhatsApp <a href="https://wa.me/5492983410861" target="_blank" rel="noopener">2983 410861</a><br>
+    Instagram <a href="https://instagram.com/lasamarillasclaromeco" target="_blank" rel="noopener">@lasamarillasclaromeco</a>
+  </p>
+</footer>
+
+</div><!-- /col -->
+
+<!-- BOTÓN FLOTANTE DE WHATSAPP -->
+<a class="wsp" href="https://wa.me/5492983410861?text=Hola!%20Quisiera%20consultar%20disponibilidad%20en%20Las%20Amarillas" target="_blank" rel="noopener">Escribinos</a>
+
+<!-- VISOR: se abre al tocar cualquier foto -->
+<div class="visor" id="visor" role="dialog" aria-label="Foto ampliada">
+  <button class="v-cerrar">Cerrar</button>
+  <button class="v-ant" aria-label="Anterior">‹</button>
+  <img src="" alt="">
+  <button class="v-sig" aria-label="Siguiente">›</button>
+</div>
+
+<script>
+/* ===== APARICIÓN LENTA AL HACER SCROLL ===== */
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
+}), { threshold: .12 });
+document.querySelectorAll('.rev').forEach(el => obs.observe(el));
+
+/* ===== CARRUSELES: genera los puntitos y marca la foto actual ===== */
+document.querySelectorAll('[data-carrusel]').forEach(c => {
+  const items = [...c.children], caja = c.parentElement;
+  const ind = caja.querySelector('.puntos'), hint = caja.querySelector('.hint');
+  const base = items[0].offsetLeft;
+  const dots = items.map((_, n) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', 'Ver foto ' + (n + 1));
+    b.onclick = () => c.scrollTo({ left: items[n].offsetLeft - base, behavior: 'smooth' });
+    ind.appendChild(b); return b;
+  });
+  const marcar = () => {
+    let k = 0, min = 1e9;
+    items.forEach((it, n) => { const d = Math.abs(it.offsetLeft - base - c.scrollLeft); if (d < min) { min = d; k = n; } });
+    dots.forEach((d, n) => d.classList.toggle('activo', n === k));
+    if (c.scrollLeft > 20 && hint) hint.classList.add('oculto');
+  };
+  c.addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true });
+  marcar();
+});
+
+/* ===== VISOR: recorre todas las fotos marcadas con data-lb, en orden ===== */
+const visor = document.getElementById('visor'), vImg = visor.querySelector('img');
+const fotos = [...document.querySelectorAll('[data-lb]')];
+let i = 0;
+const ver = () => { const im = fotos[i].querySelector('img'); vImg.src = im.src; vImg.alt = im.alt; };
+fotos.forEach((f, n) => f.addEventListener('click', () => { i = n; ver(); visor.classList.add('abierto'); }));
+const cerrar = () => visor.classList.remove('abierto');
+const mover = d => { i = (i + d + fotos.length) % fotos.length; ver(); };
+visor.querySelector('.v-cerrar').onclick = cerrar;
+visor.querySelector('.v-ant').onclick = e => { e.stopPropagation(); mover(-1); };
+visor.querySelector('.v-sig').onclick = e => { e.stopPropagation(); mover(1); };
+visor.addEventListener('click', e => { if (e.target === visor || e.target === vImg) cerrar(); });
+document.addEventListener('keydown', e => {
+  if (!visor.classList.contains('abierto')) return;
+  if (e.key === 'Escape') cerrar();
+  if (e.key === 'ArrowLeft') mover(-1);
+  if (e.key === 'ArrowRight') mover(1);
+});
+/* Las fotos copiadas de la cinta abren la foto original en el visor */
+document.querySelectorAll('[data-copia]').forEach(f => f.addEventListener('click', () => {
+  const src = f.querySelector('img').src;
+  i = fotos.findIndex(o => o.querySelector('img').src === src);
+  ver(); visor.classList.add('abierto');
+}));
+/* Deslizar con el dedo para cambiar de foto */
+let x0 = null;
+visor.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+visor.addEventListener('touchend', e => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0;
+  if (Math.abs(dx) > 50) mover(dx < 0 ? 1 : -1);
+  x0 = null;
+});
+</script>
+</body>
+</html>
