@@ -139,6 +139,48 @@ footer a{text-decoration:none;border-bottom:1px solid var(--sol)}
 .v-cerrar{top:.4rem;right:.6rem}.v-ant{left:.4rem;bottom:.4rem;font-size:1.6rem!important}.v-sig{right:.6rem;bottom:.4rem;font-size:1.6rem!important}
 
 @media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.foto img,.foto video{transition:none}.hint::after{animation:none}.cinta{overflow-x:auto}.cinta-track{animation:none}.cinta-grupo[aria-hidden]{display:none}}
+/* ===== VERSIÓN COMPUTADORA (pantallas de 900px o más). El celular no se toca ===== */
+@media (min-width:900px){
+  :root{--lado:4.5rem;--aire:5rem;--aire-s:2.5rem}
+  .col{max-width:1200px}
+
+  /* Portada y textos más grandes */
+  .hero h1{font-size:6.5rem}
+  .hero h1 i{font-size:2rem}
+  .frase{font-size:2.8rem;max-width:46rem}
+  .cierre .frase{margin-left:auto;margin-right:auto}
+  .casa h2{font-size:3.2rem}
+  .pautas h2{font-size:2.8rem}
+
+  /* Foto del entorno apaisada */
+  .borde{aspect-ratio:21/9}
+
+  /* Cada casa: texto a la izquierda, carrusel a la derecha */
+  .casa{display:grid;grid-template-columns:5fr 7fr;align-items:center;column-gap:2rem}
+  .casa .espacio-m{padding-top:0}
+  .carrusel{padding-left:0;scroll-padding-inline:0}
+  .carrusel .foto{flex-basis:46%}
+  .indicador{padding-left:0}
+
+  /* Video del recorrido más angosto */
+  .der-g{width:min(46%,32rem)}
+
+  /* Cinta de Claromecó más alta */
+  .cinta .foto.f34{height:26rem}
+  .cinta .foto.f45{height:23rem}
+  .cinta .foto.f11{height:20rem}
+
+  /* Pautas en tres columnas */
+  .pautas{display:grid;grid-template-columns:repeat(3,1fr)}
+  .pautas h2,.pautas .intro{grid-column:1/-1}
+  .pauta{border-bottom:1px solid rgba(43,43,41,.12)}
+
+  /* Mapa más ancho */
+  .mapa{aspect-ratio:21/9}
+
+  /* Botón de WhatsApp abajo a la izquierda */
+  .wsp{left:1.5rem;right:auto;bottom:1.5rem}
+}
 </style>
 </head>
 <body>
